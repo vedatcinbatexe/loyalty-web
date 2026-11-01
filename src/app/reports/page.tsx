@@ -5,11 +5,11 @@ export default async function ReportsPage() {
   return (
     <table>
       <thead>
-        <tr><th>Day</th><th>Points</th></tr>
+        <tr><th>Day</th><th>Points</th><th>Transactions</th></tr>
       </thead>
       <tbody>
         {rows.map((r) => (
-          <tr key={r.day}><td>{r.day}</td><td>{r.points}</td></tr>
+          <tr key={r.day}><td>{r.day}</td><td>{r.points}</td><td>{r.txnCount}</td></tr>
         ))}
       </tbody>
     </table>
