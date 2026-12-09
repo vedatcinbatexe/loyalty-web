@@ -6,6 +6,7 @@ export interface Campaign {
   merchantCategory: string | null;
   bonusMultiplier: number;
   endsAt: string;
+  maxBonusPoints: number | null;
 }
 
 export async function getActiveCampaigns(): Promise<Campaign[]> {
@@ -14,7 +15,8 @@ export async function getActiveCampaigns(): Promise<Campaign[]> {
             name,
             merchant_category AS "merchantCategory",
             bonus_multiplier  AS "bonusMultiplier",
-            ends_at           AS "endsAt"
+            ends_at           AS "endsAt",
+            max_bonus_points  AS "maxBonusPoints"
        FROM loyalty.v_active_campaigns
       ORDER BY ends_at`,
   );
